@@ -6,6 +6,7 @@ Kho tổng hợp các **AI Agent Skills** do [HuyKira](https://github.com/HuyKir
 
 | Tên skill | Mô tả | Nền tảng | Tài liệu |
 | :--- | :--- | :--- | :--- |
+| `kira-ai-api` | Hướng dẫn tích hợp **Kira AI API** (OpenAI Chat/Responses, Anthropic Messages, Vision, tạo & sửa ảnh, tạo video Veo/Seedance, Text-to-Speech, Web Search và User Management API) cho Node.js, PHP, Python và WordPress. | Đa nền tảng | [SKILL.md](./skills/kira-ai-api/SKILL.md) |
 | `local-wordpress-site` | Tự động tạo website WordPress mới nhất ở local với tên miền riêng (VD: `abc.com`), chạy bằng Homebrew **Nginx + PHP-FPM + MySQL + SSL local (`mkcert`)** — không cần XAMPP, MAMP, LocalWP hay Docker. | macOS (Homebrew) | [SKILL.md](./skills/local-wordpress-site/SKILL.md) |
 
 ## Hướng dẫn cài đặt
@@ -22,27 +23,37 @@ npx skills add HuyKira/Kira-Skills
 git clone https://github.com/HuyKira/Kira-Skills.git
 ```
 
-Sau đó copy (hoặc symlink) skill bạn muốn dùng vào thư mục skills của công cụ tương ứng:
+Sau đó symlink (hoặc copy) toàn bộ hoặc từng skill bạn muốn dùng vào thư mục skills của công cụ tương ứng (thay `<ten-skill>` bằng `kira-ai-api`, `local-wordpress-site`, ...):
 
 - **Google Antigravity (toàn cục)**:
   ```bash
-  ln -s "$(pwd)/Kira-Skills/skills/local-wordpress-site" ~/.gemini/config/skills/local-wordpress-site
+  ln -s "$(pwd)/Kira-Skills/skills/<ten-skill>" ~/.gemini/config/skills/<ten-skill>
   ```
 - **Codex / Cursor (toàn cục)**:
   ```bash
-  ln -s "$(pwd)/Kira-Skills/skills/local-wordpress-site" ~/.agents/skills/local-wordpress-site
+  ln -s "$(pwd)/Kira-Skills/skills/<ten-skill>" ~/.agents/skills/<ten-skill>
   ```
 - **Claude Code (toàn cục)**:
   ```bash
-  ln -s "$(pwd)/Kira-Skills/skills/local-wordpress-site" ~/.claude/skills/local-wordpress-site
+  ln -s "$(pwd)/Kira-Skills/skills/<ten-skill>" ~/.claude/skills/<ten-skill>
   ```
 - **Theo từng dự án (workspace)**:
   ```bash
   mkdir -p .agents/skills
-  cp -R Kira-Skills/skills/local-wordpress-site .agents/skills/
+  cp -R Kira-Skills/skills/<ten-skill> .agents/skills/
   ```
 
 ## Ví dụ sử dụng
+
+### Tích hợp Kira AI API (`kira-ai-api`)
+
+Khi cần viết code gọi API của [Kira AI](https://kiraai.vn) trong dự án Node.js, PHP, Python hoặc WordPress, chỉ cần nhắn với AI:
+
+> *"Viết service Node.js gọi Kira AI Chat streaming kèm usage và tạo ảnh bằng model kira-3.0-image"*
+
+> *"Tích hợp Kira AI Text-to-Speech và tạo video Seedance 2.0 vào backend Python giúp mình"*
+
+AI sẽ tự áp dụng đúng Base URL (`https://kiraai.vn/api/v1`), chuẩn xác thực (`Authorization: Bearer` / `x-api-key`), cấu trúc payload cho Chat/Responses/Messages, Vision, Image Edit, Video polling (Veo & Seedance), TTS, Web Search và User Quota API.
 
 ### Tạo website WordPress local (`local-wordpress-site`)
 
@@ -68,6 +79,8 @@ Kira-Skills/
 ├── README.md
 ├── .gitignore
 └── skills/
+    ├── kira-ai-api/
+    │   └── SKILL.md
     └── local-wordpress-site/
         ├── SKILL.md
         └── scripts/
