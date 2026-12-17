@@ -7,6 +7,7 @@ Kho tổng hợp các **AI Agent Skills** do [HuyKira](https://github.com/HuyKir
 | Tên skill | Mô tả | Nền tảng | Tài liệu |
 | :--- | :--- | :--- | :--- |
 | `kira-ai-api` | Hướng dẫn tích hợp **Kira AI API** (OpenAI Chat/Responses, Anthropic Messages, Vision, tạo & sửa ảnh, tạo video Veo/Seedance, Text-to-Speech, Web Search và User Management API) cho Node.js, PHP, Python và WordPress. | Đa nền tảng | [SKILL.md](./skills/kira-ai-api/SKILL.md) |
+| `kiraai-remotion-video` | Quy trình dựng video quảng cáo chất lượng cao bằng **Remotion (React)** kết hợp giọng thuyết minh AI từ **Kira AI TTS** (`kira-3.0-flash-tts`), gồm chuyển đổi PCM sang WAV, tính timing/frame, hiệu ứng Ken Burns và render MP4. | Đa nền tảng | [SKILL.md](./skills/kiraai-remotion-video/SKILL.md) |
 | `local-wordpress-site` | Tự động tạo website WordPress mới nhất ở local với tên miền riêng (VD: `abc.com`), chạy bằng Homebrew **Nginx + PHP-FPM + MySQL + SSL local (`mkcert`)** — không cần XAMPP, MAMP, LocalWP hay Docker. | macOS (Homebrew) | [SKILL.md](./skills/local-wordpress-site/SKILL.md) |
 
 ## Hướng dẫn cài đặt
@@ -23,7 +24,7 @@ npx skills add HuyKira/Kira-Skills
 git clone https://github.com/HuyKira/Kira-Skills.git
 ```
 
-Sau đó symlink (hoặc copy) toàn bộ hoặc từng skill bạn muốn dùng vào thư mục skills của công cụ tương ứng (thay `<ten-skill>` bằng `kira-ai-api`, `local-wordpress-site`, ...):
+Sau đó symlink (hoặc copy) toàn bộ hoặc từng skill bạn muốn dùng vào thư mục skills của công cụ tương ứng (thay `<ten-skill>` bằng `kira-ai-api`, `kiraai-remotion-video`, `local-wordpress-site`, ...):
 
 - **Google Antigravity (toàn cục)**:
   ```bash
@@ -55,6 +56,14 @@ Khi cần viết code gọi API của [Kira AI](https://kiraai.vn) trong dự á
 
 AI sẽ tự áp dụng đúng Base URL (`https://kiraai.vn/api/v1`), chuẩn xác thực (`Authorization: Bearer` / `x-api-key`), cấu trúc payload cho Chat/Responses/Messages, Vision, Image Edit, Video polling (Veo & Seedance), TTS, Web Search và User Quota API.
 
+### Dựng video quảng cáo với Remotion và Kira AI TTS (`kiraai-remotion-video`)
+
+Khi cần tạo video giới thiệu sản phẩm bằng Remotion kèm giọng đọc thuyết minh AI từ [Kira AI](https://kiraai.vn), chỉ cần nhắn với AI:
+
+> *"Tạo video quảng cáo 4 phân cảnh bằng Remotion cho tính năng mới, dùng Kira AI TTS giọng Orus tốc độ 1.15x"*
+
+AI sẽ tự động thiết lập script sinh file giọng nói `.wav` từ API `kira-3.0-flash-tts`, tính toán thời lượng frame kèm khoảng nghỉ 2 giây cuối mỗi phân cảnh, áp dụng hiệu ứng chuyển động (Ken Burns, phân tầng `z-index`, ảnh full bleed) và hướng dẫn render ra file `.mp4`.
+
 ### Tạo website WordPress local (`local-wordpress-site`)
 
 Sau khi cài skill, chỉ cần nhắn trong khung chat với AI:
@@ -80,6 +89,8 @@ Kira-Skills/
 ├── .gitignore
 └── skills/
     ├── kira-ai-api/
+    │   └── SKILL.md
+    ├── kiraai-remotion-video/
     │   └── SKILL.md
     └── local-wordpress-site/
         ├── SKILL.md
